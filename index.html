@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>onaudiodrive.github.io</title>
+  <style>
+    /* ============ Grundlagen ============ */
+    :root {
+      --bg: #000000;
+      --bg-2: #00000070;
+      --box: #00000070;
+      --border: #363737;
+      --text: #ffffff;
+      --muted: #ffffff;
+      --accent: #ffffff70;
+      --accent-2: #ffffff70;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+* {
+      box-sizing: border-box;
+    }
+/* Zentriert den Button auf der Seite / im Container */
+  .gmx-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  /* Design des Buttons */
+  .gmx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #1C449B;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  }
+
+  .gmx-btn:hover {
+    background-color: #153375;
+  }
+
+  .gmx-btn:active {
+    transform: scale(0.98);
+  }
+
+  .gmx-logo-badge {
+    background-color: #ffffff;
+    color: #1C449B;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    line-height: 1;
+  }
+
+  .ads:hover img {
+  
+  filter: brightness(85%); 
+  }
+
+    
+    /* Die Seitenleisten: aus dem Fluss genommen, daher kein Einfluss auf den Main-Bereich */
+    .side-container {
+      position: fixed;
+      top: 0;
+      height: 565px;
+      width: 200px;
+      padding: 16px;
+      z-index: 5;
+      margin-top: 80px;
+      
+    }
+    
+    .side-container.left {
+      left: 0;
+    }
+
+    .side-container.right {
+      right: 0;
+    }
+
+    /* Boxen im "look" Stil */
+    .look {
+      background: #00000070;
+      border: 1px solid #363737;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      height: 90%;
+      overflow-y: auto;
+      
+    }
+
+    .look h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      
+    }
+
+    /* Responsive: auf kleinen Bildschirmen untereinander, ohne Überlagerung */
+    @media (max-width: 1100px) {
+      .side-container {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 10px;
+      }
+
+      .side-container .look {
+        height: auto;
+        width: auto;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .side-container.left {
+        order: 1;
+      }
+
+      .side-container.right {
+        order: 3;
+      }
+    }
+
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: "Helvetica", Roboto, Segoe UI, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+      background-image: url("images/background.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      
+    }
+    
+
+    img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: var(--radius); }
+
+    a { color: var(--accent-2); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent); }
+
+     
+    /* ============ Navigation (scrollt mit) ============ */
+    
+    .nav {
+      position: sticky;
+      top: 0;
+      background: #00000070;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 20px;
+    }
+    .nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav a {
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--box);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav a:hover, .nav a.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000000;
+    }
+
+    
+    /* ============ Container & Sektionen ============ */
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:nth-of-type(even) { background: var(--bg-2); }
+    h1, h2, h3 { line-height: 1.25; margin-bottom: 16px; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    h3 { font-size: 1.3rem; }
+    p { color: var(--muted); max-width: 680px; margin: 0 auto 16px; }
+    
+
+    /* ============ Boxen & Grid ============ */
+    
+    .box {
+      background: var(--box);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+   
+    .grid {
+  display: grid;
+  margin-inline: auto;
+  padding-bottom: 40px;
+  gap: 2.5rem;
+  width: auto;
+  
+     }
+
+     /* ============ Start ============ */
+    
+     .btn {
+      display: inline-block;
+      margin: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:hover { background: var(--accent-2); color: #0d0d12; }
+    .btn.outline { background: transparent; border: 2px solid var(--accent-2); color: var(--accent-2); }
+    .btn.outline:hover { background: var(--accent-2); color: #0d0d12; }
+
+    
+    /* ============ Audio ============ */
+    
+    .embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #000;
+      
+    }
+    .embed iframe {
+      width: 100%;
+      border: 0;
+      display: block;
+      border-radius: var(--radius);
+    }
+    .embed-grid { display: grid; gap: 24px; margin-top: 40px; }
+
+    
+    /* ============ Links ============ */
+
+    .link-list { display: grid; gap: 14px; max-width: 520px; margin: 40px auto 0; }
+    .link-list a {
+      display: block;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--box);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .link-list a:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+    
+    footer {
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    
+    /* ============ Responsive ============ */
+
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      section { padding: 60px 0; }
+      .hero .photo { width: 170px; height: 170px; }
+      .box { padding: 20px; }
+      .nav a { padding: 7px 14px; font-size: 14px; }
+    }
+    @media (max-width: 480px) {
+      .nav ul { gap: 6px; }
+      .nav a { padding: 6px 11px; font-size: 13px; }
+      .btn { width: 100%; margin: 6px 0; }
+    }
+  
+  </style>
+</head>
+<body>
+  <!-- Linker Container -->
+  <div class="side-container left">
+    <div class="look">
+      <a href="https://rekordbox.com/" target="_blank" rel="noopener noreferrer" class="ads">
+  <img src="images/radeon rx.jpg" alt="rekordbox.com" >
+</a>
+    </div>
+  </div>
+
+  <!-- Rechter Container -->
+  <div class="side-container right">
+    <div class="look">
+      <a href="https://rekordbox.com/" target="_blank" rel="noopener noreferrer" class="ads">
+  <img src="images/radeon rx.jpg" alt="rekordbox.com" >
+</a>
+    </div>
+  </div>
+
+  <!-- ============ Navigation ============ -->
+  <nav class="nav">
+    <ul>
+      <li><a href="#start" class="active">Start</a></li>
+      <li><a href="#audio">Audio</a></li>
+      <li><a href="#trackid">Track ID</a></li>
+      <li><a href="#links">Links</a></li>
+      
+    </ul>
+  </nav>
+
+  <!-- ============ 1. Start ============ -->
+  <section id="start">
+      <img src="images/onaudiodrive_logo.png" alt="onaudiodrive_logo">
+      <img src="images/minimal - techno - tekk - hardcore.png" alt="minimal - techno - tekk - hardcore">
+      
+      </div>
+  </section>
+
+  <!-- ============ 2. Audio ============ -->
+  <section id="audio">
+    <div class="container">
+      <span class="label">Audio</span>
+      <h2>Tracks and Sets</h2>
+      <div class="embed-grid">
+        <!-- Embed-Code hier einfügen, z. B. SoundCloud -->
+        <div class="box">
+          <h3>Set #1 – Live aus dem Club</h3>
+          <div class="embed" style="margin-top:16px;">
+            <iframe width="100%" height="20" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https://soundcloud.com/golpe/broken-robot-secret-garden-150723-cz&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Set #2 – Summer Sessions</h3>
+          <div class="embed" style="margin-top:16px;">
+            <iframe width="100%" height="20" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https://soundcloud.com/golpe/broken-robot-secret-garden-150723-cz&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Track ID ============ -->
+  <section id="trackid">
+    <div class="container">
+      <span class="label">Track ID</span>
+      <h2>Track ID</h2>
+      <div class="embed-grid">
+        <div class="box">
+          <h3>XXXXXXXXXXXXXXXXXXXXXXXXXX</h3>
+          <div class="embed" style="margin-top:12px;">
+            <h3>XXXXXXXXXXXXXXXXXXXXXXXXXX</h3>
+          </div>
+        </div>
+        <div class="box">
+          <h3>XXXXXXXXXXXXXXXXXXXXXXXXXX</h3>
+          <div class="embed" style="margin-top:12px;">
+            <h3>XXXXXXXXXXXXXXXXXXXXXXXXXX</h3>
+          </div>
+        </div>
+  </section>
+
+  <!-- ============ 4. Links ============ -->
+  <section id="links">
+    <div class="container">
+      <span class="label">Links</span>
+      <h2>Links</h2>
+      
+      <div class="link-list">
+        <a href="https://instagram.com/DEINNAME" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://soundcloud.com/DEINNAME" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://open.spotify.com/artist/DEINE-ID" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://youtube.com/@DEINNAME" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://mixcloud.com/DEINNAME" target="_blank" rel="noopener">Mixcloud</a>
+      </div>
+      <div class="gmx-button-container">
+    <a href="mailto:onaudiodrive@gmx.de?subject=Anfrage" target="_blank" rel="noopener noreferrer" class="gmx-btn">
+      <span class="gmx-logo-badge">GMX</span>
+      <span>onaudiodrive@gmx.de</span>
+    </a>
+  </div>
+    </div>
+      
+     </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 onaudiodrive.github.io · Alle Rechte vorbehalten</div>
+  </footer>
+
+  <script>
+    // Aktiven Menüpunkt beim Scrollen markieren
+    const links = document.querySelectorAll('.nav a');
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      let current = 'start';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      links.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
